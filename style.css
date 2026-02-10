@@ -1,0 +1,67 @@
+body {
+	margin: 0;
+	display: grid;
+	place-items: center;
+	height: 100vh;
+	background: #000814;
+}
+
+.gallery_wrapper {
+	--img-size: 90px;
+	display: grid;
+	gap: 0.5rem;
+	grid-template-columns: repeat(7, var(--img-size));
+	grid-template-rows: repeat(7, var(--img-size));
+}
+
+/* Base image style */
+.gallery_wrapper img {
+	max-width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	grid-column: span 2;
+	border-radius: 0.75rem;
+	clip-path: path(
+		"M 80 20 C 100 0 100 0 120 20
+		   C 160 0 200 40 160 80
+		   C 120 120 100 140 100 160
+		   C 100 140 80 120 40 80
+		   C 0 40 40 0 80 20 Z"
+	);
+	transition: filter 500ms, clip-path 500ms, transform 500ms;
+}
+
+/* ❤️ Heart grid placement */
+.gallery_wrapper img:nth-child(1)  { grid-column: 2 / span 2; grid-row: 1; }
+.gallery_wrapper img:nth-child(2)  { grid-column: 4 / span 2; grid-row: 1; }
+
+.gallery_wrapper img:nth-child(3)  { grid-column: 1 / span 2; grid-row: 2; }
+.gallery_wrapper img:nth-child(4)  { grid-column: 3 / span 2; grid-row: 2; }
+.gallery_wrapper img:nth-child(5)  { grid-column: 5 / span 2; grid-row: 2; }
+
+.gallery_wrapper img:nth-child(6)  { grid-column: 1 / span 2; grid-row: 3; }
+.gallery_wrapper img:nth-child(7)  { grid-column: 3 / span 2; grid-row: 3; }
+.gallery_wrapper img:nth-child(8)  { grid-column: 5 / span 2; grid-row: 3; }
+
+.gallery_wrapper img:nth-child(9)  { grid-column: 2 / span 2; grid-row: 4; }
+.gallery_wrapper img:nth-child(10) { grid-column: 4 / span 2; grid-row: 4; }
+
+.gallery_wrapper img:nth-child(11) { grid-column: 3 / span 2; grid-row: 5; }
+
+/* Hover expand */
+.gallery_wrapper img:hover {
+	z-index: 100;
+	transform: scale(1.2);
+	clip-path: inset(0);
+}
+
+/* Dim others */
+.gallery_wrapper:hover > img {
+	filter: brightness(0.4) saturate(0.5);
+}
+
+.gallery_wrapper > img:hover {
+	filter: brightness(1) saturate(1.4);
+}
+
+
